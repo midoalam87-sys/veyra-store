@@ -1,208 +1,111 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="VEYRA - Discover modern fashion and accessories.">
+  <meta name="description" content="VEYRA Fashion and Accessories">
   <title>VEYRA | Fashion & Accessories</title>
-<link rel="stylesheet" href="style.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4ebdd;
-      color: #191919;
-    }
-
-    header {
-      background: #191919;
-      color: white;
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: Georgia, serif;
-      font-size: 30px;
-      letter-spacing: 5px;
-      color: #c9bba8;
-      font-weight: bold;
-    }
-
-    nav {
-      display: flex;
-      gap: 25px;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .hero {
-      min-height: 520px;
-      padding: 90px 8%;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(90deg, #191919 45%, #4b4037);
-      color: #f4ebdd;
-    }
-
-    .hero-content {
-      max-width: 550px;
-    }
-
-    .hero h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(45px, 7vw, 76px);
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 18px;
-      line-height: 1.7;
-      color: #d4c8b9;
-      margin-bottom: 30px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: #c9a36a;
-      color: #191919;
-      padding: 15px 32px;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 3px;
-    }
-
-    .section {
-      padding: 65px 7%;
-      text-align: center;
-    }
-
-    .section h2 {
-      font-family: Georgia, serif;
-      font-size: 36px;
-      margin-bottom: 35px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .category {
-      background: #e5d7c5;
-      padding: 65px 15px;
-      border: 1px solid #d3c2ac;
-    }
-
-    .category h3 {
-      font-size: 22px;
-      margin-bottom: 12px;
-    }
-
-    .category a {
-      color: #76542f;
-      text-decoration: none;
-    }
-
-    footer {
-      background: #191919;
-      color: #c9bba8;
-      text-align: center;
-      padding: 30px 15px;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      nav {
-        gap: 14px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .hero {
-        min-height: 420px;
-        padding: 65px 7%;
-      }
-
-      .categories {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
   <header>
-    <div class="logo">VEYRA</div>
+    <a href="index.html" class="logo">VEYRA</a>
 
     <nav>
-      <a href="index.html">Home</a>
-      <a href="#categories">Categories</a>
-      <a href="#about">About</a>
+      <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="#categories" data-en="Categories" data-ar="الأقسام">Categories</a>
+      <a href="#about" data-en="About" data-ar="من نحن">About</a>
     </nav>
+
+    <button id="languageBtn" class="lang-btn">AR</button>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="home">
       <div class="hero-content">
-        <h1>Style Your Way.</h1>
-        <p>
-          Discover a new world of fashion.
-          Explore our collection of modern clothing
-          and accessories.
+        <p class="eyebrow"
+          data-en="THE NEW COLLECTION"
+          data-ar="التشكيلة الجديدة">
+          THE NEW COLLECTION
         </p>
-        <a href="#categories" class="btn">SHOP NOW →</a>
+
+        <h1 data-en="Style Your Way."
+            data-ar="اصنع أسلوبك الخاص.">
+          Style Your Way.
+        </h1>
+
+        <p data-en="Discover a new world of fashion. Explore our collection of modern clothing and accessories."
+           data-ar="اكتشف عالمًا جديدًا من الموضة. تسوق تشكيلتنا من الملابس والإكسسوارات العصرية.">
+          Discover a new world of fashion.
+          Explore our collection of modern clothing and accessories.
+        </p>
+
+        <a href="#categories" class="btn"
+           data-en="SHOP NOW →"
+           data-ar="تسوق الآن ←">
+          SHOP NOW →
+        </a>
       </div>
     </section>
 
     <section class="section" id="categories">
-      <h2>Explore Categories</h2>
+      <h2 data-en="Explore Categories"
+          data-ar="اكتشف الأقسام">
+        Explore Categories
+      </h2>
 
       <div class="categories">
+
         <div class="category">
-          <h3>Women</h3>
-          <a href="#">Explore Collection →</a>
+          <h3 data-en="Women" data-ar="حريمي">Women</h3>
+          <a href="#"
+             data-en="Explore Collection →"
+             data-ar="اكتشف التشكيلة ←">
+            Explore Collection →
+          </a>
         </div>
 
         <div class="category">
-          <h3>Men</h3>
-          <a href="#">Explore Collection →</a>
+          <h3 data-en="Men" data-ar="رجالي">Men</h3>
+          <a href="#"
+             data-en="Explore Collection →"
+             data-ar="اكتشف التشكيلة ←">
+            Explore Collection →
+          </a>
         </div>
 
         <div class="category">
-          <h3>Accessories</h3>
-          <a href="#">Explore Collection →</a>
+          <h3 data-en="Accessories" data-ar="إكسسوارات">Accessories</h3>
+          <a href="#"
+             data-en="Explore Collection →"
+             data-ar="اكتشف التشكيلة ←">
+            Explore Collection →
+          </a>
         </div>
+
       </div>
     </section>
 
     <section class="section" id="about">
-      <h2>About VEYRA</h2>
-      <p>Style is more than fashion. It's your identity.</p>
+      <h2 data-en="About VEYRA" data-ar="عن VEYRA">
+        About VEYRA
+      </h2>
+
+      <p data-en="Style is more than fashion. It's your identity."
+         data-ar="الأناقة أكثر من مجرد موضة، إنها هويتك.">
+        Style is more than fashion. It's your identity.
+      </p>
     </section>
   </main>
 
   <footer>
     <p>© 2026 VEYRA. All Rights Reserved.</p>
   </footer>
-<script src="script.js"></script>
+
+  <script src="script.js"></script>
+
 </body>
 </html>
