@@ -1,9 +1,36 @@
 
-// VEYRA Store - JavaScript
+// VEYRA Language System
 
-console.log("Welcome to VEYRA Store!");
+const languageBtn = document.getElementById("languageBtn");
 
-document.addEventListener("DOMContentLoaded", function () {
-  console.log("VEYRA website is ready!");
+function changeLanguage(lang) {
+  document.documentElement.lang = lang;
+
+  document.documentElement.dir =
+    lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent =
+      lang === "ar"
+        ? element.dataset.ar
+        : element.dataset.en;
+  });
+
+  languageBtn.textContent =
+    lang === "ar" ? "EN" : "AR";
+
+  localStorage.setItem("veyra-language", lang);
+}
+
+languageBtn.addEventListener("click", function () {
+  const currentLang = document.documentElement.lang;
+
+  changeLanguage(currentLang === "en" ? "ar" : "en");
 });
 
+const savedLanguage =
+  localStorage.getItem("veyra-language") || "en";
+
+changeLanguage(savedLanguage);
+
+console.log("VEYRA language system is ready!");
