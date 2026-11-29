@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VEYRA - Discover modern fashion and accessories.">
+  <title>VEYRA | Fashion & Accessories</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4ebdd;
+      color: #191919;
+    }
+
+    header {
+      background: #191919;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      letter-spacing: 5px;
+      color: #c9bba8;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .hero {
+      min-height: 520px;
+      padding: 90px 8%;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(90deg, #191919 45%, #4b4037);
+      color: #f4ebdd;
+    }
+
+    .hero-content {
+      max-width: 550px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(45px, 7vw, 76px);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #d4c8b9;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #c9a36a;
+      color: #191919;
+      padding: 15px 32px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+
+    .section {
+      padding: 65px 7%;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      margin-bottom: 35px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .category {
+      background: #e5d7c5;
+      padding: 65px 15px;
+      border: 1px solid #d3c2ac;
+    }
+
+    .category h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .category a {
+      color: #76542f;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #191919;
+      color: #c9bba8;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: 420px;
+        padding: 65px 7%;
+      }
+
+      .categories {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">VEYRA</div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Style Your Way.</h1>
+        <p>
+          Discover a new world of fashion.
+          Explore our collection of modern clothing
+          and accessories.
+        </p>
+        <a href="#categories" class="btn">SHOP NOW →</a>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <h2>Explore Categories</h2>
+
+      <div class="categories">
+        <div class="category">
+          <h3>Women</h3>
+          <a href="#">Explore Collection →</a>
+        </div>
+
+        <div class="category">
+          <h3>Men</h3>
+          <a href="#">Explore Collection →</a>
+        </div>
+
+        <div class="category">
+          <h3>Accessories</h3>
+          <a href="#">Explore Collection →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About VEYRA</h2>
+      <p>Style is more than fashion. It's your identity.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 VEYRA. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
