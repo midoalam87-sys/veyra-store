@@ -34,3 +34,34 @@ const savedLanguage =
 changeLanguage(savedLanguage);
 
 console.log("VEYRA language system is ready!");
+// VEYRA Product Search
+
+const searchInput = document.getElementById("searchInput");
+const productCards = document.querySelectorAll(".product-card");
+
+searchInput.addEventListener("input", function () {
+    const searchText = this.value.toLowerCase().trim();
+
+    productCards.forEach(card => {
+        const productName = card.textContent.toLowerCase();
+
+        card.style.display = productName.includes(searchText)
+            ? ""
+            : "none";
+    });
+});
+
+// Search placeholder translation
+function updateSearchPlaceholder() {
+    const lang = document.documentElement.lang;
+
+    searchInput.placeholder = lang === "ar"
+        ? "ابحث عن المنتجات..."
+        : "Search products...";
+}
+
+updateSearchPlaceholder();
+
+languageBtn.addEventListener("click", updateSearchPlaceholder);
+
+console.log("VEYRA search is ready!");
