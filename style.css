@@ -137,3 +137,19 @@ footer {
   }
 }
 
+/* Language Button */
+.lang-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #c9b99a;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.lang-btn:hover {
+  background: #c9b99a;
+  color: #191919;
+}
