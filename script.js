@@ -51,8 +51,7 @@ function updateSearchPlaceholder() {
 
 // VEYRA Shopping Cart
 
-let cart = [];
-
+let cart = JSON.parse(localStorage.getItem("veyra-cart")) || [];
 const cartCount = document.getElementById("cartCount");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
