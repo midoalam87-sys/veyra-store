@@ -20,6 +20,13 @@ function changeLanguage(lang) {
     updateSearchPlaceholder();
 }
 
+function updateSearchPlaceholder() {
+    const lang = document.documentElement.lang;
+    searchInput.placeholder = lang === "ar"
+        ? "ابحث عن المنتجات..."
+        : "Search products...";
+}
+
 languageBtn.addEventListener("click", function () {
     const currentLang = document.documentElement.lang;
     changeLanguage(currentLang === "en" ? "ar" : "en");
@@ -27,6 +34,8 @@ languageBtn.addEventListener("click", function () {
 
 const savedLanguage = localStorage.getItem("veyra-language") || "en";
 changeLanguage(savedLanguage);
+
+
 // VEYRA Product Search
 
 const productCards = document.querySelectorAll(".product-card");
@@ -40,17 +49,11 @@ searchInput.addEventListener("input", function () {
     });
 });
 
-function updateSearchPlaceholder() {
-    const lang = document.documentElement.lang;
-
-    searchInput.placeholder = lang === "ar"
-        ? "ابحث عن المنتجات..."
-        : "Search products...";
-}
 
 // VEYRA Shopping Cart
 
 let cart = JSON.parse(localStorage.getItem("veyra-cart")) || [];
+
 const cartCount = document.getElementById("cartCount");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
@@ -60,48 +63,53 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
         const name = this.dataset.name;
         const price = Number(this.dataset.price);
 
-const existingProduct = cart.find(item => item.name === name);
+        const existingProduct = cart.find(item => item.name === name);
 
-if (existingProduct) {
-    existingProduct.quantity++;
-} else {
-    cart.push({ name, price, quantity: 1 });
-}        updateCart();
+        if (existingProduct) {
+            existingProduct.quantity++;
+        } else {
+            cart.push({ name, price, quantity: 1 });
+        }
+
+        updateCart();
     });
 });
 
-function updateCart() {localStorage.setItem("veyra-cart", JSON.stringify(cart));
+function updateCart() {
+    localStorage.setItem("veyra-cart", JSON.stringify(cart));
+
     cartCount.textContent = cart.length;
     cartItems.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        const price = Number(item.price) || 0;
+        const quantity = Number(item.quantity) || 1;
+
+        total += price * quantity;
+
+        const product = document.createElement("div");
+
+        product.innerHTML = `
+            <p>${item.name} - $${price.toFixed(2)} × ${quantity}</p>
+            <button onclick="changeQuantity(${index}, 1)">+</button>
+            <button onclick="changeQuantity(${index}, -1)">-</button>
+            <button onclick="removeFromCart(${index})">Remove</button>
+        `;
+
+        cartItems.appendChild(product);
+    });
 
     if (cart.length === 0) {
         cartItems.textContent = "Your cart is empty";
     }
 
-    let total = 0;
-
-   cart.forEach((item, index) => {
-    const price = Number(item.price) || 0;
-    const quantity = Number(item.quantity) || 1;
-
-    total += price * quantity;
-
-    const product = document.createElement("div");
-
-    product.innerHTML = `
-        <p>${item.name} - $${price.toFixed(2)} × ${quantity}</p>
-        <button onclick="changeQuantity(${index}, 1)">+</button>
-        <button onclick="changeQuantity(${index}, -1)">-</button>
-        <button onclick="removeFromCart(${index})">Remove</button>
-    `;
-        cartItems.appendChild(product);
-    });
     cartTotal.textContent = total.toFixed(2);
 }
 
-// Remove Product From Cart
 function changeQuantity(index, amount) {
-    cart[index].quantity += amount;
+    cart[index].quantity = (Number(cart[index].quantity) || 1) + amount;
 
     if (cart[index].quantity <= 0) {
         cart.splice(index, 1);
@@ -109,11 +117,15 @@ function changeQuantity(index, amount) {
 
     updateCart();
 }
+
 function removeFromCart(index) {
     cart.splice(index, 1);
     updateCart();
 }
-updateCart();
+
+
+// VEYRA WhatsApp Checkout
+
 document.getElementById("checkoutBtn").addEventListener("click", function () {
     if (cart.length === 0) {
         alert("Your cart is empty!");
@@ -121,15 +133,27 @@ document.getElementById("checkoutBtn").addEventListener("click", function () {
     }
 
     let message = "Hello VEYRA! I want to place an order:\n\n";
+    let total = 0;
 
     cart.forEach(item => {
-        message += `${item.name} - Quantity: ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}\n`;
+        const name = item.name || "Product";
+        const price = Number(item.price) || 0;
+        const quantity = Number(item.quantity) || 1;
+        const subtotal = price * quantity;
+
+        total += subtotal;
+
+        message += `${name} - Quantity: ${quantity} - $${subtotal.toFixed(2)}\n`;
     });
 
-    message += `\nTotal: $${cart.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)}`;
+    message += `\nTotal: $${total.toFixed(2)}`;
 
-    const whatsappURL = "https://wa.me/201029649224?text=" + encodeURIComponent(message);
-window.open(whatsappURL, "_blank");
+    const whatsappURL =
+        "https://wa.me/201029649224?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
 });
+
+updateCart();
 
 console.log("VEYRA is ready!");
