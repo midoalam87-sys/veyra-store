@@ -94,13 +94,8 @@ function updateCart() {localStorage.setItem("veyra-cart", JSON.stringify(cart));
         <button onclick="changeQuantity(${index}, -1)">-</button>
         <button onclick="removeFromCart(${index})">Remove</button>
     `;
-
-    cartItems.appendChild(product);
-});
-
         cartItems.appendChild(product);
     });
-
     cartTotal.textContent = total.toFixed(2);
 }
 
