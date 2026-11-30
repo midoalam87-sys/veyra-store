@@ -96,5 +96,5 @@ function removeFromCart(index) {
     cart.splice(index, 1);
     updateCart();
 }
-
+updateCart();
 console.log("VEYRA is ready!");
