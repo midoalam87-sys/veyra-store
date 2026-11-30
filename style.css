@@ -208,3 +208,19 @@ footer {
         height: 190px;
     }
 }
+/* VEYRA Cart Button */
+.cart-btn {
+    background: #c9b99a;
+    color: #191919;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cart-btn:hover {
+    background: #ffffff;
+}
