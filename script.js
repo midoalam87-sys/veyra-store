@@ -83,9 +83,12 @@ function updateCart() {localStorage.setItem("veyra-cart", JSON.stringify(cart));
     cart.forEach((item, index) => {
 total += item.price * (item.quantity || 1);
         const product = document.createElement("div");
-        product.innerHTML = `
-<p>${item.name} - $${item.price.toFixed(2)} × ${item.quantity || 1}</p>            <button onclick="removeFromCart(${index})">Remove</button>
-        `;
+       product.innerHTML = `
+    <p>${item.name} - $${item.price.toFixed(2)} × ${item.quantity || 1}</p>
+    <button onclick="changeQuantity(${index}, 1)">+</button>
+    <button onclick="changeQuantity(${index}, -1)">-</button>
+    <button onclick="removeFromCart(${index})">Remove</button>
+`;
 
         cartItems.appendChild(product);
     });
@@ -94,7 +97,15 @@ total += item.price * (item.quantity || 1);
 }
 
 // Remove Product From Cart
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
 
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
 function removeFromCart(index) {
     cart.splice(index, 1);
     updateCart();
