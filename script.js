@@ -59,7 +59,46 @@ function updateSearchPlaceholder() {
         ? "ابحث عن المنتجات..."
         : "Search products...";
 }
+// VEYRA Shopping Cart
 
+let cart = [];
+
+const cartCount = document.getElementById("cartCount");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+
+document.querySelectorAll(".add-to-cart").forEach(button => {
+    button.addEventListener("click", function () {
+        const name = this.dataset.name;
+        const price = Number(this.dataset.price);
+
+        cart.push({ name, price });
+
+        updateCart();
+    });
+});
+
+function updateCart() {
+    cartCount.textContent = cart.length;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Your cart is empty";
+    }
+
+    let total = 0;
+
+    cart.forEach(item => {
+        total += item.price;
+
+        const product = document.createElement("p");
+        product.textContent = `${item.name} - $${item.price}`;
+        cartItems.appendChild(product);
+    });
+
+    cartTotal.textContent = total.toFixed(2);
+}
 updateSearchPlaceholder();
 
 languageBtn.addEventListener("click", updateSearchPlaceholder);
