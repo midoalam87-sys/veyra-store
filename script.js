@@ -66,7 +66,7 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
     });
 });
 
-function updateCart() {
+function updateCart() {localStorage.setItem("veyra-cart", JSON.stringify(cart));
     cartCount.textContent = cart.length;
     cartItems.innerHTML = "";
 
