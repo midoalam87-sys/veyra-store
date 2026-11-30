@@ -111,4 +111,12 @@ function removeFromCart(index) {
     updateCart();
 }
 updateCart();
+document.getElementById("checkoutBtn").addEventListener("click", function () {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Your order is ready!");
+});
 console.log("VEYRA is ready!");
