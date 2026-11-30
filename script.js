@@ -60,8 +60,13 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
         const name = this.dataset.name;
         const price = Number(this.dataset.price);
 
-        cart.push({ name, price });
-        updateCart();
+const existingProduct = cart.find(item => item.name === name);
+
+if (existingProduct) {
+    existingProduct.quantity++;
+} else {
+    cart.push({ name, price, quantity: 1 });
+}        updateCart();
     });
 });
 
@@ -76,12 +81,10 @@ function updateCart() {localStorage.setItem("veyra-cart", JSON.stringify(cart));
     let total = 0;
 
     cart.forEach((item, index) => {
-        total += item.price;
-
+total += item.price * (item.quantity || 1);
         const product = document.createElement("div");
         product.innerHTML = `
-            <p>${item.name} - $${item.price.toFixed(2)}</p>
-            <button onclick="removeFromCart(${index})">Remove</button>
+<p>${item.name} - $${item.price.toFixed(2)} × ${item.quantity || 1}</p>            <button onclick="removeFromCart(${index})">Remove</button>
         `;
 
         cartItems.appendChild(product);
