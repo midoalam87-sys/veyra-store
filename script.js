@@ -27,7 +27,6 @@ languageBtn.addEventListener("click", function () {
 
 const savedLanguage = localStorage.getItem("veyra-language") || "en";
 changeLanguage(savedLanguage);
-updateCart();
 // VEYRA Product Search
 
 const productCards = document.querySelectorAll(".product-card");
