@@ -128,11 +128,4 @@ document.getElementById("checkoutBtn").addEventListener("click", function () {
     const whatsappURL = "https://wa.me/201029649224?text=" + encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank");
-});    if (cart.length === 0) {
-        alert("Your cart is empty!");
-        return;
-    }
-
-    alert("Your order is ready!");
-});
 console.log("VEYRA is ready!");
