@@ -81,11 +81,9 @@ function updateCart() {localStorage.setItem("veyra-cart", JSON.stringify(cart));
     let total = 0;
 
     cart.forEach((item, index) => {
-total += item.price * (item.quantity || 1);
-        const product = document.createElement("div");
+total += Number(item.price) * (Number(item.quantity) || 1);        const product = document.createElement("div");
        product.innerHTML = `
-    <p>${item.name} - $${item.price.toFixed(2)} × ${item.quantity || 1}</p>
-    <button onclick="changeQuantity(${index}, 1)">+</button>
+<p>${item.name} - $${Number(item.price).toFixed(2)} × ${Number(item.quantity) || 1}</p>    <button onclick="changeQuantity(${index}, 1)">+</button>
     <button onclick="changeQuantity(${index}, -1)">-</button>
     <button onclick="removeFromCart(${index})">Remove</button>
 `;
