@@ -126,6 +126,7 @@ document.getElementById("checkoutBtn").addEventListener("click", function () {
     message += `\nTotal: $${cart.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)}`;
 
     const whatsappURL = "https://wa.me/201029649224?text=" + encodeURIComponent(message);
+window.open(whatsappURL, "_blank");
+});
 
-    window.open(whatsappURL, "_blank");
 console.log("VEYRA is ready!");
