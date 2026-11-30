@@ -89,12 +89,18 @@ function updateCart() {
 
     let total = 0;
 
-    cart.forEach(item => {
-        total += item.price;
+cart.forEach((item, index) => {
+    total += item.price;
 
-        const product = document.createElement("p");
-        product.textContent = `${item.name} - $${item.price}`;
-        cartItems.appendChild(product);
+    const product = document.createElement("div");
+
+    product.innerHTML = `
+        <p>${item.name} - $${item.price}</p>
+        <button onclick="removeFromCart(${index})">Remove</button>
+    `;
+
+    cartItems.appendChild(product);
+});
     });
 
     cartTotal.textContent = total.toFixed(2);
