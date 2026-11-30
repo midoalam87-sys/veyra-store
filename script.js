@@ -117,6 +117,22 @@ document.getElementById("checkoutBtn").addEventListener("click", function () {
         return;
     }
 
+    let message = "Hello VEYRA! I want to place an order:\n\n";
+
+    cart.forEach(item => {
+        message += `${item.name} - Quantity: ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}\n`;
+    });
+
+    message += `\nTotal: $${cart.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)}`;
+
+    const whatsappURL = "https://wa.me/201029649224?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+});    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
     alert("Your order is ready!");
 });
 console.log("VEYRA is ready!");
