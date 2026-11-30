@@ -110,3 +110,9 @@ updateSearchPlaceholder();
 languageBtn.addEventListener("click", updateSearchPlaceholder);
 
 console.log("VEYRA search is ready!");
+// Remove Product From Cart
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
