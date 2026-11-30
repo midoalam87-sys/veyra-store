@@ -2,6 +2,7 @@
 // VEYRA Language System
 
 const languageBtn = document.getElementById("languageBtn");
+const searchInput = document.getElementById("searchInput");
 
 function changeLanguage(lang) {
     document.documentElement.lang = lang;
@@ -29,7 +30,6 @@ changeLanguage(savedLanguage);
 
 // VEYRA Product Search
 
-const searchInput = document.getElementById("searchInput");
 const productCards = document.querySelectorAll(".product-card");
 
 searchInput.addEventListener("input", function () {
