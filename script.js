@@ -171,6 +171,7 @@ menuBtn.addEventListener("click", function () {
 
 closeMenu.addEventListener("click", function () {
     sideMenu.classList.remove("active");
+    menuOverlay.classList.remove("active");
 });
 
 sideMenu.querySelectorAll("a").forEach(link => {
