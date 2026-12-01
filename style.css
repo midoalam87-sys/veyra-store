@@ -224,3 +224,45 @@ footer {
 .cart-btn:hover {
     background: #ffffff;
 }
+/* VEYRA Side Menu */
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #191919;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 1000;
+    transition: right 0.3s ease;
+}
+
+.side-menu.active {
+    right: 0;
+}
+
+.side-menu h2 {
+    color: #f4ebdd;
+    margin-top: 40px;
+}
+
+.side-menu a {
+    color: #f4ebdd;
+    text-decoration: none;
+    font-size: 17px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 12px;
+}
+
+.close-menu {
+    align-self: flex-end;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
