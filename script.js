@@ -162,7 +162,7 @@ console.log("VEYRA is ready!");
 const menuBtn = document.getElementById("menuBtn");
 const closeMenu = document.getElementById("closeMenu");
 const sideMenu = document.getElementById("sideMenu");
-
+const menuOverlay = document.getElementById("menuOverlay");
 menuBtn.addEventListener("click", function () {
     sideMenu.classList.add("active");
 });
