@@ -12,22 +12,31 @@ body {
 }
 
 header {
-  background: #191919;
-  color: white;
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    background: #191919;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
 }
 
 .logo {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  letter-spacing: 5px;
-  color: #c9bba8;
-  font-weight: bold;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    letter-spacing: 6px;
+    color: #c9bba8;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
 }
 
+.logo:hover {
+    color: #f4ebdd;
+}
 nav {
   display: flex;
   gap: 25px;
