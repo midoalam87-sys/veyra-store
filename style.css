@@ -291,3 +291,18 @@ footer {
     opacity: 1;
     visibility: visible;
 }
+.menu-btn {
+    background: transparent;
+    color: #f4ebdd;
+    border: 1px solid #c9bba8;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu-btn:hover {
+    background: #c9bba8;
+    color: #191919;
+}
