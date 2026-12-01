@@ -166,8 +166,6 @@ const menuOverlay = document.getElementById("menuOverlay");
 menuBtn.addEventListener("click", function () {
     sideMenu.classList.add("active");
     menuOverlay.classList.add("active");
-});    sideMenu.classList.add("active");
-});
 
 closeMenu.addEventListener("click", function () {
     sideMenu.classList.remove("active");
