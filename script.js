@@ -157,15 +157,18 @@ document.getElementById("checkoutBtn").addEventListener("click", function () {
 updateCart();
 
 console.log("VEYRA is ready!");
+
 // VEYRA Side Menu
 
 const menuBtn = document.getElementById("menuBtn");
 const closeMenu = document.getElementById("closeMenu");
 const sideMenu = document.getElementById("sideMenu");
 const menuOverlay = document.getElementById("menuOverlay");
+
 menuBtn.addEventListener("click", function () {
     sideMenu.classList.add("active");
     menuOverlay.classList.add("active");
+});
 
 closeMenu.addEventListener("click", function () {
     sideMenu.classList.remove("active");
