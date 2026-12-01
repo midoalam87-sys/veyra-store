@@ -158,31 +158,28 @@ updateCart();
 
 console.log("VEYRA is ready!");
 
-// VEYRA Side Menu
+ // VEYRA Side Menu
 
 const menuBtn = document.getElementById("menuBtn");
 const closeMenu = document.getElementById("closeMenu");
 const sideMenu = document.getElementById("sideMenu");
 const menuOverlay = document.getElementById("menuOverlay");
 
+function closeSideMenu() {
+    sideMenu.classList.remove("active");
+    menuOverlay.classList.remove("active");
+}
+
 menuBtn.addEventListener("click", function () {
     sideMenu.classList.add("active");
     menuOverlay.classList.add("active");
 });
 
-closeMenu.addEventListener("click", function () {
-    sideMenu.classList.remove("active");
-    menuOverlay.classList.remove("active");
-});
+closeMenu.addEventListener("click", closeSideMenu);
 
 sideMenu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", function () {
-        sideMenu.classList.remove("active");
-        menuOverlay.classList.remove("active");
-    });
+    link.addEventListener("click", closeSideMenu);
 });
 
-menuOverlay.addEventListener("click", function () {
-    sideMenu.classList.remove("active");
-    menuOverlay.classList.remove("active");
-});
+menuOverlay.addEventListener("click", closeSideMenu);
+
