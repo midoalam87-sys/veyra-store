@@ -154,7 +154,15 @@ footer {
         padding: 7px 10px;
         font-size: 12px;
     }
+.search-box {
+    width: 100%;
+    order: 5;
+}
 
+.search-box input {
+    width: 100%;
+    box-sizing: border-box;
+}
   nav {
     gap: 14px;
     flex-wrap: wrap;
