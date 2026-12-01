@@ -177,5 +177,11 @@ closeMenu.addEventListener("click", function () {
 sideMenu.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", function () {
         sideMenu.classList.remove("active");
+        menuOverlay.classList.remove("active");
     });
+});
+
+menuOverlay.addEventListener("click", function () {
+    sideMenu.classList.remove("active");
+    menuOverlay.classList.remove("active");
 });
