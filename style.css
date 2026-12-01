@@ -125,10 +125,35 @@ footer {
 }
 
 @media (max-width: 650px) {
-  header {
-    flex-direction: column;
-    gap: 18px;
-  }
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 4%;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .menu-btn {
+        padding: 6px 10px;
+        font-size: 20px;
+    }
+
+    .cart-btn {
+        padding: 7px 10px;
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .lang-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
 
   nav {
     gap: 14px;
