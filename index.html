@@ -42,7 +42,10 @@
         data-ar-placeholder="ابحث عن المنتجات..."
     >
 </div>
-<button id="cartBtn" class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">    🛒 Cart (<span id="cartCount">0</span>)
+<button id="cartBtn" class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+    <span class="cart-icon">♧</span>
+    <span data-en="Bag" data-ar="حقيبتي">Bag</span>
+    <span id="cartCount" class="cart-count">0</span>
 </button>
 <button id="languageBtn" class="lang-btn">AR</button>  </header>
 
