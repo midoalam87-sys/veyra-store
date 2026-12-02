@@ -1,42 +1,51 @@
-
-// VEYRA Language System
+// VEYRA LANGUAGE SYSTEM
 
 const languageBtn = document.getElementById("languageBtn");
 const searchInput = document.getElementById("searchInput");
+
+function getCurrentLanguage() {
+    return document.documentElement.lang || "en";
+}
 
 function changeLanguage(lang) {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-    document.querySelectorAll("[data-en]").forEach(element => {
+    document.querySelectorAll("[data-en][data-ar]").forEach(element => {
         element.textContent = lang === "ar"
             ? element.dataset.ar
             : element.dataset.en;
     });
 
     languageBtn.textContent = lang === "ar" ? "EN" : "AR";
+
+    searchInput.placeholder = lang === "ar"
+        ? searchInput.dataset.arPlaceholder
+        : searchInput.dataset.enPlaceholder;
+
     localStorage.setItem("veyra-language", lang);
 
-    updateSearchPlaceholder();
-}
-
-function updateSearchPlaceholder() {
-    const lang = document.documentElement.lang;
-    searchInput.placeholder = lang === "ar"
-        ? "ابحث عن المنتجات..."
-        : "Search products...";
+    updateCart();
 }
 
 languageBtn.addEventListener("click", function () {
-    const currentLang = document.documentElement.lang;
-    changeLanguage(currentLang === "en" ? "ar" : "en");
+    changeLanguage(getCurrentLanguage() === "en" ? "ar" : "en");
 });
 
-const savedLanguage = localStorage.getItem("veyra-language") || "en";
-changeLanguage(savedLanguage);
+
+// PRODUCT TRANSLATIONS
+
+const productTranslations = {
+    "Elegant Dress": "فستان أنيق",
+    "Classic T-Shirt": "تيشيرت كلاسيك",
+    "Premium Hoodie": "هودي فاخر",
+    "Sport Sneakers": "حذاء رياضي",
+    "Luxury Bag": "حقيبة فاخرة",
+    "Classic Watch": "ساعة كلاسيكية"
+};
 
 
-// VEYRA Product Search
+// PRODUCT SEARCH
 
 const productCards = document.querySelectorAll(".product-card");
 
@@ -50,65 +59,150 @@ searchInput.addEventListener("input", function () {
 });
 
 
-// VEYRA Shopping Cart
+// SHOPPING CART
 
-let cart = JSON.parse(localStorage.getItem("veyra-cart")) || [];
+let cart = [];
+
+try {
+    cart = JSON.parse(localStorage.getItem("veyra-cart")) || [];
+    if (!Array.isArray(cart)) cart = [];
+} catch (error) {
+    cart = [];
+}
 
 const cartCount = document.getElementById("cartCount");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
 
+
+// ADD TO CART
+
 document.querySelectorAll(".add-to-cart").forEach(button => {
     button.addEventListener("click", function () {
+
         const name = this.dataset.name;
         const price = Number(this.dataset.price);
 
         const existingProduct = cart.find(item => item.name === name);
 
         if (existingProduct) {
-            existingProduct.quantity++;
+            existingProduct.quantity = (Number(existingProduct.quantity) || 1) + 1;
         } else {
-            cart.push({ name, price, quantity: 1 });
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
         }
 
         updateCart();
+
     });
 });
 
+
+// UPDATE CART
+
 function updateCart() {
+
     localStorage.setItem("veyra-cart", JSON.stringify(cart));
 
-    cartCount.textContent = cart.length;
+    const lang = getCurrentLanguage();
+
+    const totalQuantity = cart.reduce((sum, item) => {
+        return sum + (Number(item.quantity) || 1);
+    }, 0);
+
+    cartCount.textContent = totalQuantity;
+
     cartItems.innerHTML = "";
 
     let total = 0;
 
+    if (cart.length === 0) {
+
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "empty-cart";
+
+        emptyMessage.textContent = lang === "ar"
+            ? "سلة التسوق فارغة"
+            : "Your shopping bag is empty";
+
+        cartItems.appendChild(emptyMessage);
+    }
+
     cart.forEach((item, index) => {
+
         const price = Number(item.price) || 0;
         const quantity = Number(item.quantity) || 1;
+        const subtotal = price * quantity;
 
-        total += price * quantity;
+        total += subtotal;
+
+        const displayName = lang === "ar"
+            ? (productTranslations[item.name] || item.name)
+            : item.name;
 
         const product = document.createElement("div");
+        product.className = "cart-item";
 
-        product.innerHTML = `
-            <p>${item.name} - $${price.toFixed(2)} × ${quantity}</p>
-            <button onclick="changeQuantity(${index}, 1)">+</button>
-            <button onclick="changeQuantity(${index}, -1)">-</button>
-            <button onclick="removeFromCart(${index})">Remove</button>
-        `;
+        const details = document.createElement("div");
+
+        const nameElement = document.createElement("p");
+        nameElement.className = "cart-item-name";
+        nameElement.textContent = displayName;
+
+        const priceElement = document.createElement("p");
+        priceElement.className = "cart-item-price";
+        priceElement.textContent = `$${price.toFixed(2)} × ${quantity}`;
+
+        details.appendChild(nameElement);
+        details.appendChild(priceElement);
+
+        const actions = document.createElement("div");
+        actions.className = "cart-actions";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.textContent = "−";
+        minusBtn.type = "button";
+        minusBtn.addEventListener("click", () => changeQuantity(index, -1));
+
+        const quantityElement = document.createElement("span");
+        quantityElement.textContent = quantity;
+
+        const plusBtn = document.createElement("button");
+        plusBtn.textContent = "+";
+        plusBtn.type = "button";
+        plusBtn.addEventListener("click", () => changeQuantity(index, 1));
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "remove-btn";
+        removeBtn.type = "button";
+        removeBtn.textContent = lang === "ar" ? "حذف" : "Remove";
+        removeBtn.addEventListener("click", () => removeFromCart(index));
+
+        actions.appendChild(minusBtn);
+        actions.appendChild(quantityElement);
+        actions.appendChild(plusBtn);
+        actions.appendChild(removeBtn);
+
+        product.appendChild(details);
+        product.appendChild(actions);
 
         cartItems.appendChild(product);
-    });
 
-    if (cart.length === 0) {
-        cartItems.textContent = "Your cart is empty";
-    }
+    });
 
     cartTotal.textContent = total.toFixed(2);
 }
 
+
+// CHANGE QUANTITY
+
 function changeQuantity(index, amount) {
+
+    if (!cart[index]) return;
+
     cart[index].quantity = (Number(cart[index].quantity) || 1) + amount;
 
     if (cart[index].quantity <= 0) {
@@ -118,47 +212,68 @@ function changeQuantity(index, amount) {
     updateCart();
 }
 
+
+// REMOVE PRODUCT
+
 function removeFromCart(index) {
     cart.splice(index, 1);
     updateCart();
 }
 
 
-// VEYRA WhatsApp Checkout
+// CART BUTTON
+
+document.getElementById("cartBtn").addEventListener("click", function () {
+    document.getElementById("cart").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+
+// WHATSAPP CHECKOUT
 
 document.getElementById("checkoutBtn").addEventListener("click", function () {
+
+    const lang = getCurrentLanguage();
+
     if (cart.length === 0) {
-        alert("Your cart is empty!");
+        alert(lang === "ar" ? "سلة التسوق فارغة!" : "Your shopping bag is empty!");
         return;
     }
 
-    let message = "Hello VEYRA! I want to place an order:\n\n";
+    let message = lang === "ar"
+        ? "مرحباً VEYRA! أريد تأكيد الطلب:\n\n"
+        : "Hello VEYRA! I want to place an order:\n\n";
+
     let total = 0;
 
     cart.forEach(item => {
-        const name = item.name || "Product";
+
+        const name = lang === "ar"
+            ? (productTranslations[item.name] || item.name)
+            : item.name;
+
         const price = Number(item.price) || 0;
         const quantity = Number(item.quantity) || 1;
         const subtotal = price * quantity;
 
         total += subtotal;
 
-        message += `${name} - Quantity: ${quantity} - $${subtotal.toFixed(2)}\n`;
+        message += `${name} - ${lang === "ar" ? "الكمية" : "Quantity"}: ${quantity} - $${subtotal.toFixed(2)}\n`;
+
     });
 
-    message += `\nTotal: $${total.toFixed(2)}`;
+    message += `\n${lang === "ar" ? "الإجمالي" : "Total"}: $${total.toFixed(2)}`;
 
     const whatsappURL =
         "https://wa.me/201029649224?text=" + encodeURIComponent(message);
 
-    window.open(whatsappURL, "_blank");
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
 });
 
-updateCart();
 
-console.log("VEYRA is ready!");
-
- // VEYRA Side Menu
+// SIDE MENU
 
 const menuBtn = document.getElementById("menuBtn");
 const closeMenu = document.getElementById("closeMenu");
@@ -177,9 +292,18 @@ menuBtn.addEventListener("click", function () {
 
 closeMenu.addEventListener("click", closeSideMenu);
 
+menuOverlay.addEventListener("click", closeSideMenu);
+
 sideMenu.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", closeSideMenu);
 });
 
-menuOverlay.addEventListener("click", closeSideMenu);
 
+// INITIALIZE
+
+const savedLanguage = localStorage.getItem("veyra-language") || "en";
+
+changeLanguage(savedLanguage);
+updateCart();
+
+console.log("VEYRA is ready!");
