@@ -1,4 +1,38 @@
-// VEYRA LANGUAGE SYSTEM
+
+// ==========================================
+// VEYRA STORE - FIREBASE CONNECTION
+// ==========================================
+
+import { db } from "./firebase.js";
+
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+async function testFirebaseConnection() {
+    try {
+        const productsQuery = query(
+            collection(db, "products"),
+            where("active", "==", true)
+        );
+
+        const snapshot = await getDocs(productsQuery);
+
+        console.log("VEYRA Firebase connected successfully!");
+        console.log("Active products in database:", snapshot.size);
+
+    } catch (error) {
+        console.error("Firebase connection error:", error);
+    }
+}
+
+
+// ==========================================
+// LANGUAGE SYSTEM
+// ==========================================
 
 const languageBtn = document.getElementById("languageBtn");
 const searchInput = document.getElementById("searchInput");
@@ -33,7 +67,9 @@ languageBtn.addEventListener("click", function () {
 });
 
 
+// ==========================================
 // PRODUCT TRANSLATIONS
+// ==========================================
 
 const productTranslations = {
     "Elegant Dress": "فستان أنيق",
@@ -45,7 +81,9 @@ const productTranslations = {
 };
 
 
+// ==========================================
 // PRODUCT SEARCH
+// ==========================================
 
 const productCards = document.querySelectorAll(".product-card");
 
@@ -54,18 +92,31 @@ searchInput.addEventListener("input", function () {
 
     productCards.forEach(card => {
         const productName = card.textContent.toLowerCase();
-        card.style.display = productName.includes(searchText) ? "" : "none";
+
+        const translatedName = Object.values(productTranslations)
+            .join(" ")
+            .toLowerCase();
+
+        const matches = productName.includes(searchText) ||
+            translatedName.includes(searchText);
+
+        card.style.display = matches ? "" : "none";
     });
 });
 
 
+// ==========================================
 // SHOPPING CART
+// ==========================================
 
 let cart = [];
 
 try {
     cart = JSON.parse(localStorage.getItem("veyra-cart")) || [];
-    if (!Array.isArray(cart)) cart = [];
+
+    if (!Array.isArray(cart)) {
+        cart = [];
+    }
 } catch (error) {
     cart = [];
 }
@@ -75,7 +126,9 @@ const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
 
 
+// ==========================================
 // ADD TO CART
+// ==========================================
 
 document.querySelectorAll(".add-to-cart").forEach(button => {
     button.addEventListener("click", function () {
@@ -83,10 +136,16 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
         const name = this.dataset.name;
         const price = Number(this.dataset.price);
 
+        if (!name || !Number.isFinite(price) || price < 0) {
+            alert("Product information is invalid.");
+            return;
+        }
+
         const existingProduct = cart.find(item => item.name === name);
 
         if (existingProduct) {
-            existingProduct.quantity = (Number(existingProduct.quantity) || 1) + 1;
+            existingProduct.quantity =
+                (Number(existingProduct.quantity) || 1) + 1;
         } else {
             cart.push({
                 name: name,
@@ -96,12 +155,13 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
         }
 
         updateCart();
-
     });
 });
 
 
+// ==========================================
 // UPDATE CART
+// ==========================================
 
 function updateCart() {
 
@@ -120,8 +180,8 @@ function updateCart() {
     let total = 0;
 
     if (cart.length === 0) {
-
         const emptyMessage = document.createElement("p");
+
         emptyMessage.className = "empty-cart";
 
         emptyMessage.textContent = lang === "ar"
@@ -154,7 +214,8 @@ function updateCart() {
 
         const priceElement = document.createElement("p");
         priceElement.className = "cart-item-price";
-        priceElement.textContent = `$${price.toFixed(2)} × ${quantity}`;
+        priceElement.textContent =
+            `$${price.toFixed(2)} × ${quantity}`;
 
         details.appendChild(nameElement);
         details.appendChild(priceElement);
@@ -165,7 +226,9 @@ function updateCart() {
         const minusBtn = document.createElement("button");
         minusBtn.textContent = "−";
         minusBtn.type = "button";
-        minusBtn.addEventListener("click", () => changeQuantity(index, -1));
+        minusBtn.addEventListener("click", () => {
+            changeQuantity(index, -1);
+        });
 
         const quantityElement = document.createElement("span");
         quantityElement.textContent = quantity;
@@ -173,13 +236,19 @@ function updateCart() {
         const plusBtn = document.createElement("button");
         plusBtn.textContent = "+";
         plusBtn.type = "button";
-        plusBtn.addEventListener("click", () => changeQuantity(index, 1));
+        plusBtn.addEventListener("click", () => {
+            changeQuantity(index, 1);
+        });
 
         const removeBtn = document.createElement("button");
         removeBtn.className = "remove-btn";
         removeBtn.type = "button";
+
         removeBtn.textContent = lang === "ar" ? "حذف" : "Remove";
-        removeBtn.addEventListener("click", () => removeFromCart(index));
+
+        removeBtn.addEventListener("click", () => {
+            removeFromCart(index);
+        });
 
         actions.appendChild(minusBtn);
         actions.appendChild(quantityElement);
@@ -190,20 +259,22 @@ function updateCart() {
         product.appendChild(actions);
 
         cartItems.appendChild(product);
-
     });
 
     cartTotal.textContent = total.toFixed(2);
 }
 
 
+// ==========================================
 // CHANGE QUANTITY
+// ==========================================
 
 function changeQuantity(index, amount) {
 
     if (!cart[index]) return;
 
-    cart[index].quantity = (Number(cart[index].quantity) || 1) + amount;
+    cart[index].quantity =
+        (Number(cart[index].quantity) || 1) + amount;
 
     if (cart[index].quantity <= 0) {
         cart.splice(index, 1);
@@ -213,7 +284,9 @@ function changeQuantity(index, amount) {
 }
 
 
+// ==========================================
 // REMOVE PRODUCT
+// ==========================================
 
 function removeFromCart(index) {
     cart.splice(index, 1);
@@ -221,7 +294,9 @@ function removeFromCart(index) {
 }
 
 
+// ==========================================
 // CART BUTTON
+// ==========================================
 
 document.getElementById("cartBtn").addEventListener("click", function () {
     document.getElementById("cart").scrollIntoView({
@@ -230,14 +305,19 @@ document.getElementById("cartBtn").addEventListener("click", function () {
 });
 
 
+// ==========================================
 // WHATSAPP CHECKOUT
+// ==========================================
 
 document.getElementById("checkoutBtn").addEventListener("click", function () {
 
     const lang = getCurrentLanguage();
 
     if (cart.length === 0) {
-        alert(lang === "ar" ? "سلة التسوق فارغة!" : "Your shopping bag is empty!");
+        alert(lang === "ar"
+            ? "سلة التسوق فارغة!"
+            : "Your shopping bag is empty!");
+
         return;
     }
 
@@ -259,21 +339,26 @@ document.getElementById("checkoutBtn").addEventListener("click", function () {
 
         total += subtotal;
 
-        message += `${name} - ${lang === "ar" ? "الكمية" : "Quantity"}: ${quantity} - $${subtotal.toFixed(2)}\n`;
-
+        message += `${name} - ${
+            lang === "ar" ? "الكمية" : "Quantity"
+        }: ${quantity} - $${subtotal.toFixed(2)}\n`;
     });
 
-    message += `\n${lang === "ar" ? "الإجمالي" : "Total"}: $${total.toFixed(2)}`;
+    message += `\n${
+        lang === "ar" ? "الإجمالي" : "Total"
+    }: $${total.toFixed(2)}`;
 
     const whatsappURL =
-        "https://wa.me/201029649224?text=" + encodeURIComponent(message);
+        "https://wa.me/201029649224?text=" +
+        encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank", "noopener,noreferrer");
-
 });
 
 
+// ==========================================
 // SIDE MENU
+// ==========================================
 
 const menuBtn = document.getElementById("menuBtn");
 const closeMenu = document.getElementById("closeMenu");
@@ -299,11 +384,17 @@ sideMenu.querySelectorAll("a").forEach(link => {
 });
 
 
+// ==========================================
 // INITIALIZE
+// ==========================================
 
-const savedLanguage = localStorage.getItem("veyra-language") || "en";
+const savedLanguage =
+    localStorage.getItem("veyra-language") || "en";
 
 changeLanguage(savedLanguage);
+
 updateCart();
 
-console.log("VEYRA is ready!");
+testFirebaseConnection();
+
+console.log("VEYRA Store is ready!");
