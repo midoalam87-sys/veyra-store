@@ -1,192 +1,275 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="VEYRA Fashion and Accessories">
-  <title>VEYRA | Fashion & Accessories</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEYRA | Style Your Way</title>
+    <meta name="description" content="Discover your style with VEYRA fashion and accessories.">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
- <header>
-    <button id="menuBtn" class="menu-btn">☰</button>
+<header class="site-header">
 
-    <a href="index.html" class="logo">VEYRA</a>
-<div id="menuOverlay" class="menu-overlay"></div>
+    <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+
+    <a href="#home" class="logo">VEYRA</a>
+
+    <div id="menuOverlay" class="menu-overlay"></div>
+
     <nav id="sideMenu" class="side-menu">
+        <button id="closeMenu" class="close-menu">✕</button>
 
-    <button id="closeMenu" class="close-menu">✕</button>
+        <h2 data-en="Menu" data-ar="القائمة">Menu</h2>
 
-    <h2 data-en="Menu" data-ar="القائمة">Menu</h2>
+        <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="#products" data-en="Store" data-ar="المتجر">Store</a>
+        <a href="#categories" data-en="Categories" data-ar="الأقسام">Categories</a>
+        <a href="#about" data-en="About Us" data-ar="من نحن">About Us</a>
+        <a href="#cart" data-en="Shopping Cart" data-ar="سلة المشتريات">Shopping Cart</a>
+    </nav>
 
-    <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+            data-en-placeholder="Search products..."
+            data-ar-placeholder="ابحث عن المنتجات..."
+        >
+    </div>
 
-    <a href="#products" data-en="Store" data-ar="المتجر">Store</a>
+    <button id="cartBtn" class="cart-btn" type="button">
+        <span>♧</span>
+        <span data-en="Bag" data-ar="حقيبتي">Bag</span>
+        <span id="cartCount" class="cart-count">0</span>
+    </button>
 
-    <a href="#categories" data-en="Categories" data-ar="الأقسام">Categories</a>
+    <button id="languageBtn" class="lang-btn" type="button">AR</button>
 
-    <a href="#about" data-en="About Us" data-ar="من نحن">About Us</a>
+</header>
 
-    <a href="#cart" data-en="Shopping Cart" data-ar="سلة المشتريات">Shopping Cart</a>
+<main>
 
-</nav>
-<div class="search-box">
-    <input
-        type="text"
-        id="searchInput"
-        placeholder="Search products..."
-        data-en-placeholder="Search products..."
-        data-ar-placeholder="ابحث عن المنتجات..."
-    >
-</div>
-<button id="cartBtn" class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
-    <span class="cart-icon">♧</span>
-    <span data-en="Bag" data-ar="حقيبتي">Bag</span>
-    <span id="cartCount" class="cart-count">0</span>
-</button>
-<button id="languageBtn" class="lang-btn">AR</button>  </header>
+    <!-- HERO -->
 
-  <main>
     <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="eyebrow"
-          data-en="THE NEW COLLECTION"
-          data-ar="التشكيلة الجديدة">
-          THE NEW COLLECTION
-        </p>
 
-        <h1 data-en="Style Your Way."
-            data-ar="اصنع أسلوبك الخاص.">
-          Style Your Way.
-        </h1>
+        <div class="hero-content">
+            <p class="eyebrow" data-en="THE NEW COLLECTION" data-ar="المجموعة الجديدة">
+                THE NEW COLLECTION
+            </p>
 
-        <p data-en="Discover a new world of fashion. Explore our collection of modern clothing and accessories."
-           data-ar="اكتشف عالمًا جديدًا من الموضة. تسوق تشكيلتنا من الملابس والإكسسوارات العصرية.">
-          Discover a new world of fashion.
-          Explore our collection of modern clothing and accessories.
-        </p>
+            <h1 data-en="Style Your Way." data-ar="عبّر عن أناقتك.">
+                Style Your Way.
+            </h1>
 
-        <a href="#categories" class="btn"
-           data-en="SHOP NOW →"
-           data-ar="تسوق الآن ←">
-          SHOP NOW →
-        </a>
-      </div><button id="checkoutBtn" class="checkout-btn">
-    Checkout
-</button>
-      </section>
+            <p data-en="Discover timeless pieces made for your everyday style."
+               data-ar="اكتشف قطعًا مميزة تناسب أناقتك اليومية.">
+                Discover timeless pieces made for your everyday style.
+            </p>
+
+            <a href="#products" class="main-btn"
+               data-en="SHOP NOW" data-ar="تسوق الآن">
+                SHOP NOW
+            </a>
+        </div>
+
+    </section>
+
+    <!-- CATEGORIES -->
+
     <section class="section" id="categories">
-      <h2 data-en="Explore Categories"
-          data-ar="اكتشف الأقسام">
-        Explore Categories
-      </h2>
 
-      <div class="categories">
-
-        <div class="category">
-          <h3 data-en="Women" data-ar="حريمي">Women</h3>
-          <a href="#"
-             data-en="Explore Collection →"
-             data-ar="اكتشف التشكيلة ←">
-            Explore Collection →
-          </a>
+        <div class="section-heading">
+            <p class="eyebrow" data-en="EXPLORE" data-ar="اكتشف">EXPLORE</p>
+            <h2 data-en="Shop By Category" data-ar="تسوق حسب القسم">
+                Shop By Category
+            </h2>
         </div>
 
-        <div class="category">
-          <h3 data-en="Men" data-ar="رجالي">Men</h3>
-          <a href="#"
-             data-en="Explore Collection →"
-             data-ar="اكتشف التشكيلة ←">
-            Explore Collection →
-          </a>
+        <div class="categories-grid">
+
+            <a href="#products" class="category-card">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700" alt="Women fashion">
+                <span data-en="Women" data-ar="نساء">Women</span>
+            </a>
+
+            <a href="#products" class="category-card">
+                <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=700" alt="Men fashion">
+                <span data-en="Men" data-ar="رجال">Men</span>
+            </a>
+
+            <a href="#products" class="category-card">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Accessories">
+                <span data-en="Accessories" data-ar="إكسسوارات">Accessories</span>
+            </a>
+
         </div>
 
-        <div class="category">
-          <h3 data-en="Accessories" data-ar="إكسسوارات">Accessories</h3>
-          <a href="#"
-             data-en="Explore Collection →"
-             data-ar="اكتشف التشكيلة ←">
-            Explore Collection →
-          </a>
-        </div>
-
-      </div>
     </section>
-<section class="section" id="products">
-    <h2 data-en="Featured Products" data-ar="منتجات مميزة">Featured Products</h2>
 
-    <div class="products-grid">
+    <!-- PRODUCTS -->
 
-       <div class="product-card">
-<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600" alt="Dress">    <h3 data-en="Elegant Dress" data-ar="فستان أنيق">Elegant Dress</h3>
-    <p>$35.00</p>
-    <button class="add-to-cart" data-name="Elegant Dress" data-price="35" data-en="Add to Cart" data-ar="أضف للسلة">Add to Cart</button>
-</div>
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="T-shirt">
-            <h3 data-en="Classic T-Shirt" data-ar="تيشيرت كلاسيك">Classic T-Shirt</h3>
-            <p>$18.00</p>
-<button class="add-to-cart" data-name="Classic T-Shirt" data-price="18" data-en="Add to Cart" data-ar="أضف للسلة">Add to Cart</button>        </div>
+    <section class="section products-section" id="products">
 
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600" alt="Hoodie">
-            <h3 data-en="Premium Hoodie" data-ar="هودي مميز">Premium Hoodie</h3>
-            <p>$40.00</p>
-<button class="add-to-cart" data-name="Premium Hoodie" data-price="40" data-en="Add to Cart" data-ar="أضف للسلة">Add to Cart</button>        </div>
+        <div class="section-heading">
+            <p class="eyebrow" data-en="OUR SELECTION" data-ar="اختياراتنا">OUR SELECTION</p>
+            <h2 data-en="Featured Products" data-ar="منتجات مميزة">
+                Featured Products
+            </h2>
+        </div>
 
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Sneakers">
-            <h3 data-en="Sport Sneakers" data-ar="حذاء رياضي">Sport Sneakers</h3>
-            <p>$55.00</p>
-<button class="add-to-cart" data-name="Sport Sneakers" data-price="55" data-en="Add to Cart" data-ar="أضف للسلة">Add to Cart</button>        </div>
+        <div class="products-grid">
 
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600" alt="Bag">
-            <h3 data-en="Luxury Bag" data-ar="حقيبة أنيقة">Luxury Bag</h3>
-            <p>$45.00</p>
-<button class="add-to-cart" data-name="Luxury Bag" data-price="45" data-en="Add to Cart" data-ar="أضف للسلة">Add to Cart</button>        </div>
+            <article class="product-card" data-name="Elegant Dress">
+                <div class="product-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600" alt="Elegant Dress">
+                    <span class="product-badge" data-en="New" data-ar="جديد">New</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category" data-en="Women" data-ar="نساء">Women</p>
+                    <h3 data-en="Elegant Dress" data-ar="فستان أنيق">Elegant Dress</h3>
+                    <div class="product-bottom">
+                        <span class="price">$35.00</span>
+                        <button class="add-to-cart" data-name="Elegant Dress" data-price="35"
+                                data-en="Add to Bag" data-ar="أضف للحقيبة">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
 
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Watch">
-            <h3 data-en="Classic Watch" data-ar="ساعة كلاسيكية">Classic Watch</h3>
-            <p>$30.00</p>
-<button class="add-to-cart" data-name="Classic Watch" data-price="30" data-en="Add to Cart" data-ar="أضف للسلة">Add to Cart</button>        </div>
+            <article class="product-card" data-name="Classic T-Shirt">
+                <div class="product-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Classic T-Shirt">
+                    <span class="product-badge" data-en="Popular" data-ar="الأكثر طلبًا">Popular</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category" data-en="Men" data-ar="رجال">Men</p>
+                    <h3 data-en="Classic T-Shirt" data-ar="تيشيرت كلاسيك">Classic T-Shirt</h3>
+                    <div class="product-bottom">
+                        <span class="price">$18.00</span>
+                        <button class="add-to-cart" data-name="Classic T-Shirt" data-price="18"
+                                data-en="Add to Bag" data-ar="أضف للحقيبة">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
 
-    </div>
-</section>
-    <section class="section" id="about">
-<!-- VEYRA Shopping Cart -->
-<section class="section" id="cart">
-    <h2 data-en="Shopping Cart" data-ar="سلة المشتريات">Shopping Cart</h2>
+            <article class="product-card" data-name="Premium Hoodie">
+                <div class="product-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600" alt="Premium Hoodie">
+                    <span class="product-badge" data-en="Featured" data-ar="مميز">Featured</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category" data-en="Men" data-ar="رجال">Men</p>
+                    <h3 data-en="Premium Hoodie" data-ar="هودي فاخر">Premium Hoodie</h3>
+                    <div class="product-bottom">
+                        <span class="price">$40.00</span>
+                        <button class="add-to-cart" data-name="Premium Hoodie" data-price="40"
+                                data-en="Add to Bag" data-ar="أضف للحقيبة">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
 
-    <div id="cartItems">
-        <p data-en="Your cart is empty" data-ar="السلة فارغة">Your cart is empty</p>
-    </div>
+            <article class="product-card" data-name="Sport Sneakers">
+                <div class="product-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Sport Sneakers">
+                </div>
+                <div class="product-info">
+                    <p class="product-category" data-en="Shoes" data-ar="أحذية">Shoes</p>
+                    <h3 data-en="Sport Sneakers" data-ar="حذاء رياضي">Sport Sneakers</h3>
+                    <div class="product-bottom">
+                        <span class="price">$55.00</span>
+                        <button class="add-to-cart" data-name="Sport Sneakers" data-price="55"
+                                data-en="Add to Bag" data-ar="أضف للحقيبة">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
 
-    <h3>
-        <span data-en="Total:" data-ar="الإجمالي:">Total:</span>
-        $<span id="cartTotal">0</span>
-    </h3>
-</section>
-      <h2 data-en="About VEYRA" data-ar="عن VEYRA">
-        About VEYRA
-      </h2>
+            <article class="product-card" data-name="Luxury Bag">
+                <div class="product-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600" alt="Luxury Bag">
+                    <span class="product-badge" data-en="New" data-ar="جديد">New</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category" data-en="Accessories" data-ar="إكسسوارات">Accessories</p>
+                    <h3 data-en="Luxury Bag" data-ar="حقيبة فاخرة">Luxury Bag</h3>
+                    <div class="product-bottom">
+                        <span class="price">$45.00</span>
+                        <button class="add-to-cart" data-name="Luxury Bag" data-price="45"
+                                data-en="Add to Bag" data-ar="أضف للحقيبة">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
 
-      <p data-en="Style is more than fashion. It's your identity."
-         data-ar="الأناقة أكثر من مجرد موضة، إنها هويتك.">
-        Style is more than fashion. It's your identity.
-      </p>
+            <article class="product-card" data-name="Classic Watch">
+                <div class="product-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Classic Watch">
+                </div>
+                <div class="product-info">
+                    <p class="product-category" data-en="Accessories" data-ar="إكسسوارات">Accessories</p>
+                    <h3 data-en="Classic Watch" data-ar="ساعة كلاسيكية">Classic Watch</h3>
+                    <div class="product-bottom">
+                        <span class="price">$30.00</span>
+                        <button class="add-to-cart" data-name="Classic Watch" data-price="30"
+                                data-en="Add to Bag" data-ar="أضف للحقيبة">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
     </section>
-  </main>
 
-  <footer>
+    <!-- SHOPPING CART -->
+
+    <section class="section cart-section" id="cart">
+
+        <div class="section-heading">
+            <p class="eyebrow" data-en="YOUR SELECTION" data-ar="اختياراتك">YOUR SELECTION</p>
+            <h2 data-en="Shopping Bag" data-ar="حقيبة التسوق">Shopping Bag</h2>
+        </div>
+
+        <div id="cartItems" class="cart-items" aria-live="polite"></div>
+
+        <div class="cart-summary">
+            <h3>
+                <span data-en="Total:" data-ar="الإجمالي:">Total:</span>
+                $<span id="cartTotal">0.00</span>
+            </h3>
+
+            <button id="checkoutBtn" class="checkout-btn"
+                    data-en="Checkout via WhatsApp" data-ar="إتمام الطلب عبر واتساب">
+                Checkout via WhatsApp
+            </button>
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="section about-section" id="about">
+
+        <p class="eyebrow">VEYRA</p>
+
+        <h2 data-en="Style is your identity." data-ar="أناقتك هي هويتك.">
+            Style is your identity.
+        </h2>
+
+        <p data-en="We believe fashion is more than what you wear. It's how you express yourself."
+           data-ar="نؤمن أن الموضة أكثر من مجرد ملابس، إنها طريقة للتعبير عن نفسك.">
+            We believe fashion is more than what you wear. It's how you express yourself.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
     <p>© 2026 VEYRA. All Rights Reserved.</p>
-  </footer>
+</footer>
 
-  <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
