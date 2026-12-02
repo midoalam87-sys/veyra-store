@@ -613,30 +613,20 @@ html[dir="rtl"] .search-box {
     .checkout-btn {
         width: 100%;
     }
-}
-/* VEYRA MOBILE HEADER POSITION FIX */
+}/* VEYRA MOBILE HEADER FINAL FIX */
 
 @media (max-width: 800px) {
 
     .site-header {
+        direction: ltr !important;
         position: sticky;
-        min-height: 110px;
     }
 
     .menu-btn {
         position: absolute !important;
         left: 4% !important;
         right: auto !important;
-        top: 25px !important;
-        z-index: 5;
-    }
-
-    .lang-btn {
-        position: absolute !important;
-        left: 13% !important;
-        right: auto !important;
         top: 20px !important;
-        z-index: 5;
     }
 
     .logo {
@@ -649,10 +639,17 @@ html[dir="rtl"] .search-box {
 
     .cart-btn {
         position: absolute !important;
-        right: 4% !important;
+        right: 18% !important;
         left: auto !important;
         top: 28px !important;
         margin: 0 !important;
+    }
+
+    .lang-btn {
+        position: absolute !important;
+        right: 4% !important;
+        left: auto !important;
+        top: 20px !important;
     }
 
     .search-box {
@@ -661,4 +658,9 @@ html[dir="rtl"] .search-box {
         width: 100%;
         margin: 0 !important;
     }
+}
+
+html[dir="rtl"] .search-box input {
+    direction: rtl;
+    text-align: right;
 }
