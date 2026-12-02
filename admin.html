@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEYRA | Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f2ed;
+            color: #191919;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #191919;
+            color: #f4ebdd;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        header span {
+            color: #c9a36a;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #777;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.04);
+        }
+
+        .panel h2 {
+            margin-bottom: 22px;
+            font-size: 21px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            padding: 13px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .primary {
+            background: #191919;
+            color: #f4ebdd;
+        }
+
+        .primary:hover {
+            background: #c9a36a;
+            color: #191919;
+        }
+
+        .secondary {
+            background: #eee8df;
+            color: #191919;
+        }
+
+        .danger {
+            background: #fce5e5;
+            color: #a32121;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .product-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .product-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 9px;
+            flex-wrap: wrap;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .product-info img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 7px;
+            background: #eee;
+        }
+
+        .product-info p {
+            margin-top: 6px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        #dashboard {
+            display: none;
+        }
+
+        #statusMessage {
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .login-box {
+            max-width: 430px;
+            margin: 70px auto;
+        }
+
+        .login-box .field {
+            margin-bottom: 16px;
+        }
+
+        .empty {
+            color: #888;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin-top: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .product-row {
+                align-items: flex-start;
+            }
+
+            .product-actions {
+                width: 100%;
+            }
+
+            .product-actions button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VEYRA</div>
+    <span>ADMIN CONTROL PANEL</span>
+</header>
+
+<main>
+
+    <section id="loginSection" class="login-box">
+        <div class="panel">
+            <h2>Admin Login</h2>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" id="adminEmail"
+                       placeholder="Enter your email">
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="adminPassword"
+                       placeholder="Enter your password">
+            </div>
+
+            <button class="primary" id="loginBtn"
+                    style="width:100%">
+                Sign In
+            </button>
+
+            <p id="loginMessage"></p>
+        </div>
+    </section>
+
+    <section id="dashboard">
+
+        <div class="welcome">
+            <h1>Store Dashboard</h1>
+            <p>Manage your VEYRA products in one place.</p>
+        </div>
+
+        <div class="panel">
+            <h2 id="formTitle">Add New Product</h2>
+
+            <form id="productForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Product Name (English)</label>
+                        <input type="text" id="productNameEn"
+                               required placeholder="Elegant Dress">
+                    </div>
+
+                    <div class="field">
+                        <label>Product Name (Arabic)</label>
+                        <input type="text" id="productNameAr"
+                               required placeholder="فستان أنيق">
+                    </div>
+
+                    <div class="field">
+                        <label>Price</label>
+                        <input type="number" id="productPrice"
+                               min="0" step="0.01" required
+                               placeholder="35">
+                    </div>
+
+                    <div class="field">
+                        <label>Category</label>
+                        <select id="productCategory" required>
+                            <option value="Women">Women</option>
+                            <option value="Men">Men</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label>Product Image URL</label>
+                        <input type="url" id="productImage"
+                               required placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="field full">
+                        <label>Description (English)</label>
+                        <textarea id="productDescriptionEn"
+                                  placeholder="Product description..."></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label>Description (Arabic)</label>
+                        <textarea id="productDescriptionAr"
+                                  placeholder="وصف المنتج..."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Product Status</label>
+                        <select id="productActive">
+                            <option value="true">Active</option>
+                            <option value="false">Hidden</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="primary"
+                            id="saveProductBtn">
+                        Save Product
+                    </button>
+
+                    <button type="button" class="secondary"
+                            id="cancelEditBtn" style="display:none">
+                        Cancel Edit
+                    </button>
+                </div>
+
+                <p id="statusMessage"></p>
+
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Your Products</h2>
+            <div id="productList" class="product-list">
+                <p class="empty">Loading products...</p>
+            </div>
+        </div>
+
+        <button class="danger" id="logoutBtn">
+            Sign Out
+        </button>
+
+    </section>
+
+</main>
+
+<script type="module" src="admin.js"></script>
+
+</body>
+</html>
