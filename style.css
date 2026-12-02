@@ -1,15 +1,21 @@
 
+/* =================================
+   VEYRA - Main Styles
+================================= */
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f4ebdd;
-  color: #191919;
+    font-family: Arial, sans-serif;
+    background: #f4ebdd;
+    color: #191919;
 }
+
+/* HEADER */
 
 header {
     background: #191919;
@@ -37,166 +43,265 @@ header {
 .logo:hover {
     color: #f4ebdd;
 }
-nav {
-  display: flex;
-  gap: 25px;
-}
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
+/* SEARCH */
 
-.hero {
-  min-height: 520px;
-  padding: 90px 8%;
-  display: flex;
-  align-items: center;
-  background: linear-gradient(90deg, #191919, #4b4037);
-  color: #f4ebdd;
-}
-
-.hero-content {
-  max-width: 550px;
-}
-
-.hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(45px, 7vw, 76px);
-  margin-bottom: 20px;
-}
-
-.hero p {
-  font-size: 18px;
-  line-height: 1.7;
-  color: #d4c8b9;
-  margin-bottom: 30px;
-}
-
-.btn {
-  display: inline-block;
-  background: #c9a36a;
-  color: #191919;
-  padding: 15px 32px;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 3px;
-}
-
-.section {
-  padding: 65px 7%;
-  text-align: center;
-}
-
-.section h2 {
-  font-family: Georgia, serif;
-  font-size: 36px;
-  margin-bottom: 35px;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.category {
-  background: #e5d7c5;
-  padding: 65px 15px;
-  border: 1px solid #d3c2ac;
-}
-
-.category h3 {
-  font-size: 22px;
-  margin-bottom: 12px;
-}
-
-.category a {
-  color: #76542f;
-  text-decoration: none;
-}
-
-footer {
-  background: #191919;
-  color: #c9bba8;
-  text-align: center;
-  padding: 30px 15px;
-}
-
-@media (max-width: 650px) {
-    header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        padding: 15px 4%;
-        gap: 8px;
-        flex-wrap: wrap;
-        width: 100%; 
-    }
-
-    .logo {
-        font-size: 23px;
-        letter-spacing: 3px;
-    }
-
-    .menu-btn {
-        padding: 6px 10px;
-        font-size: 20px;
-    }
-
-    .cart-btn {
-        padding: 7px 10px;
-        gap: 5px;
-        font-size: 12px;
-    }
-
-    .lang-btn {
-        padding: 7px 10px;
-        font-size: 12px;
-    }
 .search-box {
-    width: 100%;
-    order: 5;
+    flex: 1;
+    max-width: 320px;
+    margin: 0 15px;
 }
 
 .search-box input {
     width: 100%;
-    box-sizing: border-box;
+    padding: 11px 14px;
+    border: 1px solid #c9bba8;
+    border-radius: 25px;
+    outline: none;
+    background: #f4ebdd;
+    color: #191919;
+    font-size: 14px;
 }
-  nav {
-    gap: 14px;
-    flex-wrap: wrap;
+
+.search-box input:focus {
+    border-color: #c9a36a;
+    box-shadow: 0 0 0 2px rgba(201, 163, 106, 0.2);
+}
+
+html:dir(rtl) .search-box input {
+    direction: rtl;
+    text-align: right;
+}
+
+/* MENU BUTTON */
+
+.menu-btn {
+    background: transparent;
+    color: #f4ebdd;
+    border: 1px solid #c9bba8;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu-btn:hover {
+    background: #c9bba8;
+    color: #191919;
+}
+
+/* CART BUTTON */
+
+.cart-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    color: #f4ebdd;
+    border: 1px solid #c9bba8;
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.cart-btn:hover {
+    background: #c9bba8;
+    color: #191919;
+}
+
+.cart-icon {
+    font-size: 20px;
+}
+
+.cart-count {
+    background: #c9bba8;
+    color: #191919;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
     justify-content: center;
-  }
-
-  .hero {
-    min-height: 420px;
-    padding: 65px 7%;
-  }
-
-  .categories {
-    grid-template-columns: 1fr;
-  }
+    font-size: 12px;
+    font-weight: bold;
 }
 
-/* Language Button */
+/* LANGUAGE BUTTON */
+
 .lang-btn {
-  background: transparent;
-  color: #ffffff;
-  border: 1px solid #c9b99a;
-  padding: 8px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: 0.3s;
+    background: #c9bba8;
+    color: #191919;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
 .lang-btn:hover {
-  background: #c9b99a;
-  color: #191919;
+    background: #f4ebdd;
+    transform: translateY(-2px);
 }
-/* VEYRA Products Section */
+
+/* SIDE MENU */
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #191919;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 1002;
+    transition: right 0.3s ease;
+}
+
+.side-menu.active {
+    right: 0;
+}
+
+.side-menu h2 {
+    color: #f4ebdd;
+    margin-top: 40px;
+}
+
+.side-menu a {
+    color: #f4ebdd;
+    text-decoration: none;
+    font-size: 17px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 12px;
+}
+
+.side-menu a:hover {
+    color: #c9bba8;
+}
+
+.close-menu {
+    align-self: flex-end;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* MENU OVERLAY */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 520px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #191919, #4b4037);
+    color: #f4ebdd;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 7vw, 76px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #d4c8b9;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #c9a36a;
+    color: #191919;
+    padding: 15px 32px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category {
+    background: #e5d7c5;
+    padding: 65px 15px;
+    border: 1px solid #d3c2ac;
+}
+
+.category h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.category a {
+    color: #76542f;
+    text-decoration: none;
+}
+
+/* PRODUCTS */
 
 .products-grid {
     display: grid;
@@ -239,7 +344,24 @@ footer {
     border: none;
     padding: 10px 20px;
     cursor: pointer;
+    transition: 0.3s;
 }
+
+.product-card button:hover {
+    background: #c9a36a;
+    color: #191919;
+}
+
+/* FOOTER */
+
+footer {
+    background: #191919;
+    color: #c9bba8;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+/* TABLET */
 
 @media (max-width: 768px) {
     .products-grid {
@@ -251,145 +373,139 @@ footer {
         height: 190px;
     }
 }
-/* VEYRA Cart Button */
-.cart-btn {
-    background: #c9b99a;
-    color: #191919;
-    border: none;
-    padding: 9px 15px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
+
+/* MOBILE HEADER */
+
+@media (max-width: 650px) {
+
+    header {
+        direction: ltr;
+        width: 100%;
+        min-height: 105px;
+        padding: 14px 4%;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+        box-sizing: border-box;
+    }
+
+    .menu-btn {
+        position: absolute;
+        left: 4%;
+        top: 30px;
+        transform: translateY(-50%);
+        padding: 6px 10px;
+        font-size: 20px;
+    }
+
+    .logo {
+        position: absolute;
+        left: 50%;
+        top: 30px;
+        transform: translate(-50%, -50%);
+        font-size: 23px;
+        letter-spacing: 3px;
+        white-space: nowrap;
+    }
+
+    .cart-btn {
+        order: 1;
+        margin-left: auto;
+        padding: 7px 10px;
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .cart-icon {
+        font-size: 17px;
+    }
+
+    .cart-count {
+        width: 19px;
+        height: 19px;
+        font-size: 11px;
+    }
+
+    .lang-btn {
+        order: 2;
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .search-box {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: none;
+        margin: 8px 0 0;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 11px 14px;
+        font-size: 13px;
+    }
+
+    nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 420px;
+        padding: 65px 7%;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 45px 5%;
+    }
+
+    .section h2 {
+        font-size: 29px;
+    }
+
+    .side-menu {
+        width: min(280px, 85vw);
+    }
 }
 
-.cart-btn:hover {
-    background: #ffffff;
-}
-/* VEYRA Side Menu */
+/* SMALL MOBILE */
 
-.side-menu {
-    position: fixed;
-    top: 0;
-    right: -300px;
-    width: 280px;
-    height: 100vh;
-    background: #191919;
-    padding: 30px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    z-index: 1000;
-    transition: right 0.3s ease;
-}
+@media (max-width: 380px) {
+    .cart-btn {
+        padding: 6px 8px;
+        gap: 4px;
+        font-size: 11px;
+    }
 
-.side-menu.active {
-    right: 0;
-}
+    .lang-btn {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
 
-.side-menu h2 {
-    color: #f4ebdd;
-    margin-top: 40px;
-}
+    .logo {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
 
-.side-menu a {
-    color: #f4ebdd;
-    text-decoration: none;
-    font-size: 17px;
-    border-bottom: 1px solid #444;
-    padding-bottom: 12px;
-}
+    .menu-btn {
+        font-size: 18px;
+        padding: 5px 8px;
+    }
 
-.close-menu {
-    align-self: flex-end;
-    background: none;
-    color: white;
-    border: none;
-    font-size: 25px;
-    cursor: pointer;
-}
-/* VEYRA Menu Overlay */
+    .product-card {
+        padding: 9px;
+    }
 
-.menu-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 999;
-    opacity: 0;
-    visibility: hidden;
-    transition: 0.3s ease;
-}
-
-.menu-overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-.menu-btn {
-    background: transparent;
-    color: #f4ebdd;
-    border: 1px solid #c9bba8;
-    border-radius: 6px;
-    padding: 7px 12px;
-    font-size: 23px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.menu-btn:hover {
-    background: #c9bba8;
-    color: #191919;
-}
-.lang-btn {
-    background: #c9bba8;
-    color: #191919;
-    border: none;
-    border-radius: 6px;
-    padding: 9px 16px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.lang-btn:hover {
-    background: #f4ebdd;
-    transform: translateY(-2px);
-}
-/* VEYRA Luxury Cart Button */
-
-.cart-btn {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    background: transparent;
-    color: #f4ebdd;
-    border: 1px solid #c9bba8;
-    border-radius: 30px;
-    padding: 9px 16px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.cart-btn:hover {
-    background: #c9bba8;
-    color: #191919;
-}
-
-.cart-icon {
-    font-size: 20px;
-}
-
-.cart-count {
-    background: #c9bba8;
-    color: #191919;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: bold;
+    .product-card img {
+        height: 155px;
+    }
 }
