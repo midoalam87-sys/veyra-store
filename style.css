@@ -614,36 +614,3 @@ html[dir="rtl"] .search-box {
         width: 100%;
     }
 }
-/* FIX MOBILE HEADER POSITIONS */
-
-@media (max-width: 800px) {
-
-    .site-header {
-        position: sticky;
-        direction: ltr !important;
-    }
-
-    .menu-btn {
-        left: 4% !important;
-        right: auto !important;
-    }
-
-    .logo {
-        left: 50% !important;
-        right: auto !important;
-    }
-
-    .cart-btn {
-        margin-left: auto !important;
-        margin-right: 0 !important;
-    }
-
-    .lang-btn {
-        order: 4;
-        flex-shrink: 0;
-    }
-
-    .search-box {
-        order: 5;
-    }
-}
